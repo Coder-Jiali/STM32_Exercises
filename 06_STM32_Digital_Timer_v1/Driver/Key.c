@@ -3,6 +3,7 @@
 #include "../Lib/delay.h"
 #include "./GPIO.h"
 #include "./Buzzer.h"
+#include "./Timer.h"
 
 
 volatile uint8_t is_start = 0;
@@ -60,6 +61,7 @@ void EXTI0_IRQHandler(void){
     is_start = 1;
     is_pause = 0;
     is_reset = 0;
+    Timer_start();
 }
 
 void EXTI1_IRQHandler(void){
@@ -69,6 +71,7 @@ void EXTI1_IRQHandler(void){
     is_pause = 1;
     is_start = 0;
     is_reset = 0;
+    Timer_pause();
 }
 
 void EXTI2_IRQHandler(void){
@@ -78,4 +81,5 @@ void EXTI2_IRQHandler(void){
     is_reset = 1;
     is_start = 0;
     is_pause = 0;
+    Timer_reset();
 }

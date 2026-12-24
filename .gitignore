@@ -1,0 +1,24 @@
+# 编译产物
+Objects/
+Listings/
+*.o
+*.d
+*.crf
+*.axf
+*.map
+*.htm
+*.lst
+*.dep
+*.lnp
+*.plg
+*.tra
+*.build_log.htm
+
+# 本机界面/用户配置
+*.uvguix.*
+*.uvoptx
+
+# 日志和 VS Code 本机缓存
+*.log
+*.log.*
+.vscode/

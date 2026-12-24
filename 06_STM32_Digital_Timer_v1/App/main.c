@@ -63,22 +63,14 @@ int main(void) {
 	OLED_CLR();//清空屏幕
 	OLED_LIT(255);//设置全屏亮度
 
-    Timer_set_countdown(0, 25, 00);
+    Timer_set_countdown(0, 30, 00);
     // Timer_set_countup();
     
     OLED_ASCII_0816(3, 5*8, ':');
     OLED_ASCII_0816(3, 8*8, ':');
     OLED_ASCII_0816(3, 11*8, '.');
+    display_time();
 	while(1){
-        display_time();
-        if(is_start){
-            Timer_start();
-        }else if(is_pause){
-            Timer_pause();
-        }else if(is_reset){
-            Timer_reset();
-        }
-
         if(tick_flag){
             tick_flag = 0;
             // 显示时间

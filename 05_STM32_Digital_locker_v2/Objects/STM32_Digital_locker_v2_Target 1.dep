@@ -1,79 +1,0 @@
-Dependencies for Project 'STM32_Digital_locker_v2', Target 'Target 1': (DO NOT MODIFY !)
-CompilerVersion: 5060960::V5.06 update 7 (build 960)::.\ARMCC
-F (.\Core\core_cm3.c)(0x61605444)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Driver -I .\App -I .\Core -I .\Lib -I .\Resource-IC:\Keil_V5\Pack\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="537" -DSTM32F10X_MD-o .\objects\core_cm3.o --omf_browse .\objects\core_cm3.crf --depend .\objects\core_cm3.d)
-I (C:\Keil_V5\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
-F (.\Core\core_cm3.h)(0x61605444)()
-F (.\Core\startup_stm32f10x_hd.s)(0x61605445)(--cpu Cortex-M3 -g --apcs=interwork -IC:\Keil_V5\Pack\Keil\STM32F1xx_DFP\2.4.0\Device\Include--pd "__UVISION_VERSION SETA 537" --pd "STM32F10X_MD SETA 1"--list .\listings\startup_stm32f10x_hd.lst --xref -o .\objects\startup_stm32f10x_hd.o --depend .\objects\startup_stm32f10x_hd.d)
-F (.\Core\stm32f10x.h)(0x61605444)()
-F (.\Core\system_stm32f10x.c)(0x61605444)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Driver -I .\App -I .\Core -I .\Lib -I .\Resource-IC:\Keil_V5\Pack\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="537" -DSTM32F10X_MD-o .\objects\system_stm32f10x.o --omf_browse .\objects\system_stm32f10x.crf --depend .\objects\system_stm32f10x.d)
-I (Core\stm32f10x.h)(0x61605444)
-I (Core\core_cm3.h)(0x61605444)
-I (C:\Keil_V5\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
-I (Core\system_stm32f10x.h)(0x61605444)
-F (.\Core\system_stm32f10x.h)(0x61605444)()
-F (.\App\main.c)(0x6B2941FA)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Driver -I .\App -I .\Core -I .\Lib -I .\Resource-IC:\Keil_V5\Pack\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="537" -DSTM32F10X_MD-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
-I (C:\Keil_V5\Core\ARM\ARMCC\include\stdio.h)(0x60252374)
-I (App\../Core/stm32f10x.h)(0x61605444)
-I (App\../Core/core_cm3.h)(0x61605444)
-I (C:\Keil_V5\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
-I (App\../Core/system_stm32f10x.h)(0x61605444)
-I (App\../Lib/delay.h)(0x6B27CD68)
-I (App\../Driver/I2C.H)(0x6B28BA08)
-I (App\../Driver/OLED.h)(0x6B2678EC)
-I (App\../Driver/Key.h)(0x6B29413D)
-I (App\../Driver/Buzzer.h)(0x6B29430D)
-F (.\Lib\delay.c)(0x6B27CD56)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Driver -I .\App -I .\Core -I .\Lib -I .\Resource-IC:\Keil_V5\Pack\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="537" -DSTM32F10X_MD-o .\objects\delay.o --omf_browse .\objects\delay.crf --depend .\objects\delay.d)
-I (Lib\../Core/stm32f10x.h)(0x61605444)
-I (Lib\../Core/core_cm3.h)(0x61605444)
-I (C:\Keil_V5\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
-I (Lib\../Core/system_stm32f10x.h)(0x61605444)
-I (Lib\../Lib/delay.h)(0x6B27CD68)
-F (.\Lib\delay.h)(0x6B27CD68)()
-F (.\Driver\gpio.c)(0x6B278183)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Driver -I .\App -I .\Core -I .\Lib -I .\Resource-IC:\Keil_V5\Pack\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="537" -DSTM32F10X_MD-o .\objects\gpio.o --omf_browse .\objects\gpio.crf --depend .\objects\gpio.d)
-I (Driver\../Core/stm32f10x.h)(0x61605444)
-I (Driver\../Core/core_cm3.h)(0x61605444)
-I (C:\Keil_V5\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
-I (Driver\../Core/system_stm32f10x.h)(0x61605444)
-I (Driver\./gpio.h)(0x6B2672DE)
-F (.\Driver\gpio.h)(0x6B2672DE)()
-F (.\Driver\I2C.c)(0x6B28D654)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Driver -I .\App -I .\Core -I .\Lib -I .\Resource-IC:\Keil_V5\Pack\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="537" -DSTM32F10X_MD-o .\objects\i2c.o --omf_browse .\objects\i2c.crf --depend .\objects\i2c.d)
-I (Driver\./I2C.H)(0x6B28BA08)
-I (Driver\./../Core/stm32f10x.h)(0x61605444)
-I (Driver\./../Core/core_cm3.h)(0x61605444)
-I (C:\Keil_V5\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
-I (Driver\./../Core/system_stm32f10x.h)(0x61605444)
-I (Driver\./../Lib/delay.h)(0x6B27CD68)
-F (.\Driver\I2C.H)(0x6B28BA08)()
-F (.\Driver\Key.c)(0x6B29412F)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Driver -I .\App -I .\Core -I .\Lib -I .\Resource-IC:\Keil_V5\Pack\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="537" -DSTM32F10X_MD-o .\objects\key.o --omf_browse .\objects\key.crf --depend .\objects\key.d)
-I (Driver\Key.h)(0x6B29413D)
-I (Driver\../Core/stm32f10x.h)(0x61605444)
-I (Driver\../Core/core_cm3.h)(0x61605444)
-I (C:\Keil_V5\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
-I (Driver\../Core/system_stm32f10x.h)(0x61605444)
-I (Driver\../Lib/delay.h)(0x6B27CD68)
-I (Driver\./GPIO.h)(0x6B2672DE)
-I (Driver\./Buzzer.h)(0x6B29430D)
-F (.\Driver\Key.h)(0x6B29413D)()
-F (.\Driver\OLED.c)(0x6B28E4D2)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Driver -I .\App -I .\Core -I .\Lib -I .\Resource-IC:\Keil_V5\Pack\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="537" -DSTM32F10X_MD-o .\objects\oled.o --omf_browse .\objects\oled.crf --depend .\objects\oled.d)
-I (Driver\../Resource/ASCII.h)(0x6B265760)
-I (Driver\../Resource/CC.h)(0x6B28A898)
-I (Driver\../Resource/PIC1.h)(0x6B264D20)
-I (Driver\./I2C.H)(0x6B28BA08)
-I (Driver\./../Core/stm32f10x.h)(0x61605444)
-I (Driver\./../Core/core_cm3.h)(0x61605444)
-I (C:\Keil_V5\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
-I (Driver\./../Core/system_stm32f10x.h)(0x61605444)
-I (Driver\./../Lib/delay.h)(0x6B27CD68)
-F (.\Driver\OLED.h)(0x6B2678EC)()
-F (.\Driver\Buzzer.c)(0x6B294182)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Driver -I .\App -I .\Core -I .\Lib -I .\Resource-IC:\Keil_V5\Pack\Keil\STM32F1xx_DFP\2.4.0\Device\Include-D__UVISION_VERSION="537" -DSTM32F10X_MD-o .\objects\buzzer.o --omf_browse .\objects\buzzer.crf --depend .\objects\buzzer.d)
-I (Driver\Buzzer.h)(0x6B29430D)
-I (Driver\../Core/stm32f10x.h)(0x61605444)
-I (Driver\../Core/core_cm3.h)(0x61605444)
-I (C:\Keil_V5\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
-I (Driver\../Core/system_stm32f10x.h)(0x61605444)
-I (Driver\./gpio.h)(0x6B2672DE)
-I (Driver\../Lib/delay.h)(0x6B27CD68)
-F (.\Driver\Buzzer.h)(0x6B29430D)()
-F (.\Resource\ASCII.h)(0x6B265760)()
-F (.\Resource\CC.H)(0x6B28A898)()
-F (.\Resource\PIC1.h)(0x6B264D20)()
