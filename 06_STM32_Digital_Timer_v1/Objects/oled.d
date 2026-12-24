@@ -1,0 +1,10 @@
+.\objects\oled.o: Driver\OLED.c
+.\objects\oled.o: Driver\../Resource/ASCII.h
+.\objects\oled.o: Driver\../Resource/CC.h
+.\objects\oled.o: Driver\../Resource/PIC1.h
+.\objects\oled.o: Driver\./I2C.H
+.\objects\oled.o: Driver\./../Core/stm32f10x.h
+.\objects\oled.o: Driver\./../Core/core_cm3.h
+.\objects\oled.o: C:\Keil_V5\Core\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\oled.o: Driver\./../Core/system_stm32f10x.h
+.\objects\oled.o: Driver\./../Lib/delay.h

@@ -1,0 +1,10 @@
+.\objects\key.o: Driver\Key.c
+.\objects\key.o: Driver\Key.h
+.\objects\key.o: Driver\../Core/stm32f10x.h
+.\objects\key.o: Driver\../Core/core_cm3.h
+.\objects\key.o: C:\Keil_V5\Core\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\key.o: Driver\../Core/system_stm32f10x.h
+.\objects\key.o: Driver\./gpio.h
+.\objects\key.o: Driver\../Lib/delay.h
+.\objects\key.o: Driver\../Driver/DHT11.h
+.\objects\key.o: Driver\../Driver/OLED.h
