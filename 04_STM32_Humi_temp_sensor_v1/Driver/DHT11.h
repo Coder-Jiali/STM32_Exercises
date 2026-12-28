@@ -19,7 +19,7 @@
  * 循环计数会明显分成两簇，阈值取两簇中间值。
  * 若主频/优化等级变化，先用 dbg_ticks[40] 观察再调。
  */
-#define DHT11_THRESHOLD      60
+#define DHT11_THRESHOLD      120  // 注意：阈值基于当前主频与优化等级实测，若换环境或芯片需用 dbg_ticks 重新校准
 
 /* 温湿度数据结构：DHT11 一帧 5 字节 */
 typedef struct {

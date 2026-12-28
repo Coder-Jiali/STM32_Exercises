@@ -4,9 +4,9 @@
 #include "./DHT11.h"
 
 /* ================= 调试变量 ================= */
-// volatile uint32_t dbg_ticks[40]; 
-// volatile uint8_t  dbg_idx = 0;
-// volatile uint8_t  dbg_stage = 0;
+volatile uint32_t dbg_ticks[40]; 
+volatile uint8_t  dbg_idx = 0;
+volatile uint8_t  dbg_stage = 0;
 
 
 /**
@@ -69,6 +69,27 @@ uint8_t DHT11_start_up(void){
  *         本函数先等 50us 低结束（上升沿），再测高电平循环数，
  *         与阈值比较得到 0/1，并按 MSB-first 移位组装。
  */
+// uint8_t DHT11_read_byte(uint8_t *ok){
+//     uint8_t dat = 0;
+//     *ok = 1;
+
+//     for(uint8_t i = 0; i < 8; i++){
+//         /* 等当前位 50us 低电平结束（引脚变高） */
+//         if(!wait_GPIO_port_volt_turn_to(DHT11_GPIO, DHT11_DATA_PIN, 1, DHT11_TIMEOUT)){
+//             *ok = 0;
+//             return 0;
+//         }
+//         dat <<= 1;
+//         delay_us(20);
+//         if(get_GPIO_port_volt(DHT11_GPIO,DHT11_DATA_PIN) == 1){
+//             dat |= 1;
+//         }
+//     }
+
+//     return dat;
+// }
+
+
 uint8_t DHT11_read_byte(uint8_t *ok){
     uint8_t dat = 0;
     *ok = 1;
@@ -84,9 +105,9 @@ uint8_t DHT11_read_byte(uint8_t *ok){
         uint32_t c = dht_measure_high_loops();
 
         // /* 记录原始计数，便于在调试器校准阈值 */
-        // if(dbg_idx < 40){
-        //     dbg_ticks[dbg_idx++] = c;
-        // }
+        if(dbg_idx < 40){
+            dbg_ticks[dbg_idx++] = c;
+        }
 
         /* MSB first：先左移，再根据脉宽决定最低位 */
         dat <<= 1;
@@ -109,12 +130,12 @@ uint8_t DHT11_read_byte(uint8_t *ok){
 uint8_t DHT11_read_humi_temp_data(Humi_temp* ht){
     /* 1. 起始信号 + 响应检测 */
     if(DHT11_start_up() == 0){
-        // dbg_stage = 1;
+        dbg_stage = 1;
         return 0;
     }
 
     /* 2. 读 5 个字节，每个字节带 ok 标志 */
-    // dbg_idx = 0;
+    dbg_idx = 0;
     uint8_t ok[5];
     ht->humi_int = DHT11_read_byte(&ok[0]);
     ht->humi_dec = DHT11_read_byte(&ok[1]);
@@ -123,17 +144,17 @@ uint8_t DHT11_read_humi_temp_data(Humi_temp* ht){
     ht->checksum = DHT11_read_byte(&ok[4]);
 
     if(!ok[0] || !ok[1] || !ok[2] || !ok[3] || !ok[4]){
-        // dbg_stage = 2;
+        dbg_stage = 2;
         return 0;
     }
 
     /* 3. 校验和检查 */
     uint8_t sum = (uint8_t)(ht->humi_int + ht->humi_dec + ht->temp_int + ht->temp_dec);
     if(sum != ht->checksum){
-        // dbg_stage = 3;
+        dbg_stage = 3;
         return 0;
     }
 
-    // dbg_stage = 4;
+    dbg_stage = 4;
     return 1;
 }

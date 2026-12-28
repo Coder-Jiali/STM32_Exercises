@@ -9,13 +9,13 @@ uint8_t ack = 0;
 /**
  * @brief  初始化 I2C 所使用的 GPIO 引脚
  * @note   将 SCL 和 SDA 配置为通用开漏输出模式（CNF=01, MODE=11），
- *         并开启 GPIOA 时钟。开漏输出配合外部上拉电阻即可实现 I2C 总线"线与"特性。
+ *         并开启 GPIOB 时钟。开漏输出配合外部上拉电阻即可实现 I2C 总线"线与"特性。
  * @param  无
  * @retval 无
  */
 void I2C_init_GPIO(void){
     // 配置时钟
-    RCC->APB2ENR |= RCC_APB2ENR_IOPAEN;
+    RCC->APB2ENR |= RCC_APB2ENR_IOPBEN;
 
     // 引脚设置为通用开漏输出模式 CNF01 MODE11（0111 = 0x07）
     I2C_GPIO->CRL |= (0x07 << 4 * I2C_SCL_PIN);

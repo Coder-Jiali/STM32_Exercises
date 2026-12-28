@@ -7,9 +7,9 @@
 // *************************************************************************
 // *********************** 配置I2C的物理的端口和引脚 *************************
 // *************************************************************************
-#define I2C_GPIO GPIOA  
-#define I2C_SCL_PIN 4
-#define I2C_SDA_PIN 5
+#define I2C_GPIO GPIOB  
+#define I2C_SCL_PIN 0
+#define I2C_SDA_PIN 1
 
 #define SCL_HIGH (I2C_GPIO->ODR |= 0x01 << I2C_SCL_PIN)
 #define SCL_LOW (I2C_GPIO->ODR &= ~(0x01 << I2C_SCL_PIN))
