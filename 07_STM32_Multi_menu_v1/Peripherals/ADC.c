@@ -23,9 +23,9 @@ void ADC1_init(void)
     ADC1->SMPR2 &= ~ADC_SMPR2_SMP6;          // 清除通道6的采样周期配置
     ADC1->SMPR2 |= (7 << 18);                // 239.5 周期
 
-    // 触发源 = SWSTART (111)
-    ADC1->CR2 |=  ADC_CR2_EXTSEL;            // 三位全1 = 111
-    ADC1->CR2 |=  ADC_CR2_EXTTRIG;
+    // 设置触发源为软件触发 = SWSTART (111)
+    ADC1->CR2 |=  ADC_CR2_EXTTRIG;           // 开启外部触发
+    ADC1->CR2 |=  ADC_CR2_EXTSEL;            // 开启软件触发
 }
 
 void ADC1_on(){

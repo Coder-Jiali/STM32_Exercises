@@ -24,12 +24,13 @@ void timer_menu(void){
 // 温湿度菜单
 void humi_temp_menu(void){
     OLED_CLR(); 
-    // 读取温湿度
+    
     Humi_temp ht;
     uint8_t str1[20];
     uint8_t str2[20];
-    uint8_t ret = DHT11_read_data(&ht);
-
+    uint8_t ret;
+    // 读取温湿度
+    ret = DHT11_read_data(&ht);
     // 显示在菜单中
     if (ret){
         sprintf((char*)str1, "Humi: %d.%d %%", ht.humi_int, ht.humi_dec);
@@ -39,17 +40,24 @@ void humi_temp_menu(void){
     }else{
         OLED_ASCII_0816_STR(3, 0, "Read error!");
     }
+
 }
 
 // 电压检测菜单
 void voltage_detect_menu(void){
     OLED_CLR(); 
-    
     ADC1_on();
-    double data = ADC1_read();
-    unsigned char str[20]; 
-    sprintf((char*)str, "Voltage: %.2fV", data);
-    OLED_ASCII_0816_STR(3, 0, str);
+    
+    while(menu_changed_flag == 0){
+        // 读取电压数据
+        double data = ADC1_read();
+        uint8_t str[20]; 
+        sprintf((char*)str, "Voltage: %.2fV", data);
+        OLED_ASCII_0816_STR(3, 0, str);
+
+        delay_ms(10);
+    }
+
 }
 
 
