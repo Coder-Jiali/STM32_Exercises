@@ -3,7 +3,7 @@
 #include "../Utils/delay.h"
 #include "./GPIO.h"
 
-volatile signed char pwm; 
+volatile signed int key_pwm; 
 volatile uint8_t pwm_changed_flag = 0;
 
 /* ---------- 空循环消抖（不碰 SysTick，不与主循环 delay_ms 冲突） ---------- */
@@ -52,12 +52,12 @@ void EXTI3_IRQHandler(void){
     if(!key_debounce_check(KEY_PWM_INCREASE)) return;
     NVIC_ClearPendingIRQ(EXTI3_IRQn);   /* 清抖动期间挂起的 NVIC 挂起位 */
 
-    if(pwm >= 100){
-        pwm = 100;
+    if(key_pwm >= 255){
+        key_pwm = 255;
         return;
     }
     pwm_changed_flag = 1;
-    pwm += 10;
+    key_pwm += 1;
 }
 
 void EXTI4_IRQHandler(void){
@@ -65,12 +65,12 @@ void EXTI4_IRQHandler(void){
     if(!key_debounce_check(KEY_PWM_DECREASE)) return;
     NVIC_ClearPendingIRQ(EXTI4_IRQn);
 
-    if(pwm <= 0){
-        pwm = 0;
+    if(key_pwm <= 0){
+        key_pwm = 0;
         return;
     }
     pwm_changed_flag = 1;
-    pwm -= 10;
+    key_pwm -= 1 ;
 }
 
 

@@ -2,12 +2,15 @@
 #include "../Core/stm32f10x.h"
 #include "./GPIO.h"
 
+volatile uint8_t reverse_flag = 0;
+volatile uint8_t led_pwm = 0;
+
 void Timer4_PWM_init(uint8_t pwm){
     // 开启定时器时钟
     RCC->APB1ENR |= RCC_APB1ENR_TIM4EN;
 
     // 设置时钟分频系数
-    TIM4->PSC = 719;
+    TIM4->PSC = 7199;
 
     // 设置自动重装载寄存器
     TIM4->ARR = 99;
@@ -33,8 +36,9 @@ void Timer4_PWM_init(uint8_t pwm){
     // 设置有效电平模式：低电平有效
     TIM4->CCER |= TIM_CCER_CC1P;
 
-    // 关闭定时器中断
-    TIM4->DIER &= ~TIM_DIER_UIE;
+    // 开启定时器中断
+    TIM4->DIER |= TIM_DIER_UIE;
+    NVIC_EnableIRQ(TIM4_IRQn);
 
     // 触发更新事件
     TIM4->EGR |= TIM_EGR_UG;
@@ -59,9 +63,9 @@ void Timer4_PWM_set(uint8_t pwm){
     // 设置输出比较寄存器
     TIM4->CCR1 = pwm;
     // 触发更新事件
-    TIM4->EGR |= TIM_EGR_UG;
+    // TIM4->EGR |= TIM_EGR_UG;
     // 清更新中断标记
-    TIM4->SR &= ~TIM_SR_UIF;
+    // TIM4->SR &= ~TIM_SR_UIF;
 }
 
 
@@ -73,4 +77,24 @@ void Timer4_PWM_on(void){
 void Timer4_PWM_off(void){
     // 关闭计数器
     TIM4->CR1 &= ~TIM_CR1_CEN;
+}
+
+
+void TIM4_IRQHandler(void){
+    // 清除更新中断标记
+    TIM4->SR &= ~TIM_SR_UIF;
+
+    if(led_pwm == 100){
+        reverse_flag = 1;
+    }
+    if(led_pwm == 0){
+        reverse_flag = 0;
+    }
+    
+    if(reverse_flag){
+        led_pwm--;
+    }else{
+        led_pwm++;
+    }
+    Timer4_PWM_set(led_pwm);
 }
