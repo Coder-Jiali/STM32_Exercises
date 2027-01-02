@@ -445,14 +445,24 @@
               <FilePath>.\Peripherals\OLED.h</FilePath>
             </File>
             <File>
-              <FileName>Timer.c</FileName>
+              <FileName>Timer2.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Peripherals\Timer.c</FilePath>
+              <FilePath>.\Peripherals\Timer2.c</FilePath>
             </File>
             <File>
-              <FileName>Timer.h</FileName>
+              <FileName>Timer2.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Peripherals\Timer.h</FilePath>
+              <FilePath>.\Peripherals\Timer2.h</FilePath>
+            </File>
+            <File>
+              <FileName>Timer3.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Peripherals\Timer3.c</FilePath>
+            </File>
+            <File>
+              <FileName>Timer3.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Peripherals\Timer3.h</FilePath>
             </File>
           </Files>
         </Group>

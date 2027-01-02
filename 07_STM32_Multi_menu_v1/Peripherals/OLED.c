@@ -65,6 +65,33 @@ void OLED_CLR(void){//清屏操作
 	OLED_ON();//开显示开供电
 }
 
+void OLED_CLR_PAGE(unsigned char page_num){//清屏操作
+	unsigned char zeros[128] = {0};
+	OLED_OFF(); //关显示（清屏之前先关显示，防止出现扫描现象）
+	
+	I2C_write_byte(OLED12864_ADD,COM,0xB0+page_num); 	//页地址（从0xB0到0xB7）
+	I2C_write_byte(OLED12864_ADD,COM,0x10); //起始列地址的高4位
+	I2C_write_byte(OLED12864_ADD,COM,0x00);	//起始列地址的低4位
+	I2C_write_str(OLED12864_ADD, DAT, zeros, 128);  // 整页 128 字节一次发
+	
+	OLED_ON();//开显示开供电
+}
+
+void OLED_CLR_PAGES(unsigned char startpage_num, unsigned char endpage_num){//清屏操作
+	unsigned char zeros[128] = {0};
+	OLED_OFF(); //关显示（清屏之前先关显示，防止出现扫描现象）
+	
+	for(unsigned char i = startpage_num; i <= endpage_num; i++){
+		I2C_write_byte(OLED12864_ADD,COM,0xB0+i); 	//页地址（从0xB0到0xB7）
+		I2C_write_byte(OLED12864_ADD,COM,0x10); //起始列地址的高4位
+		I2C_write_byte(OLED12864_ADD,COM,0x00);	//起始列地址的低4位
+		I2C_write_str(OLED12864_ADD, DAT, zeros, 128);  // 整页 128 字节一次发
+	}
+
+	OLED_ON();//开显示开供电
+}
+
+
 /**********************************************************************************************/
 //【ASCII字符】8*16单个字节发送
 //调用方法：OLED_ASCII_0816(字符起始行位置0~7,左起列位置0~127,'ASCII编号');
